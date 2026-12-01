@@ -1,12 +1,17 @@
+# Everything the app needs at run time. Hosting services such as Streamlit
+# Community Cloud install exactly this file.
+
+# Prefer PyTorch's CPU-only builds. Without this line, Linux gets the CUDA
+# build, which is several times larger and of no use on a CPU-only machine.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 # Core (math implementation)
 torch>=2.1
 
-# Web app (added in a later module)
+# Web app
 streamlit>=1.30
 plotly>=5.18
 
-# Optional: pretrained BERT mode
+# Optional: pretrained BERT lesson. Remove this line for a smaller install;
+# the other three lessons work without it.
 transformers>=4.38
-
-# Development
-pytest>=7.4

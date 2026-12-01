@@ -138,6 +138,26 @@ def test_bert_page_asks_before_downloading(monkeypatch):
     assert "Nothing is downloaded until you press the button" in at.warning[0].value
     assert at.button(key="bert_download").label == "Download and load the model"
     assert charts(at) == 0
+    # With nothing on disk (a fresh hosted deployment) the small model is offered first.
+    assert at.sidebar.selectbox(key="bert_model").value == "google/bert_uncased_L-2_H-128_A-2"
+    assert "18 MB" in at.warning[0].value
+
+
+def test_bert_page_starts_on_a_model_that_is_already_on_disk(monkeypatch):
+    pytest.importorskip("transformers")
+    from attentionlab import pretrained
+
+    def refuse(*args, **kwargs):
+        raise pretrained.PretrainedModelError("stub: not loading a real model in this test")
+
+    monkeypatch.delenv("ATTENTIONLAB_LOCAL_MODEL", raising=False)
+    monkeypatch.setattr(pretrained, "is_model_cached", lambda name: name == "bert-base-uncased")
+    monkeypatch.setattr(pretrained, "load_model", refuse)
+    at = start(BERT_PAGE)
+
+    assert not at.exception
+    assert at.sidebar.selectbox(key="bert_model").value == "bert-base-uncased"
+    assert not at.warning  # no download prompt for a model that is on disk
 
 
 def test_bert_page_with_a_local_model(monkeypatch, tiny_bert_dir):

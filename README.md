@@ -68,16 +68,21 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` installs everything, including the optional `transformers` package. For a smaller install, pick what you need:
+`requirements.txt` installs everything the app needs, including the optional `transformers` package, and selects PyTorch's CPU-only build. To run the tests as well, install `requirements-dev.txt` instead:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+For a smaller install, pick what you need:
 
 | You want | Install |
 |---|---|
 | Only the maths (`attentionlab.core`) | `pip install torch` |
 | The app without BERT | `pip install torch streamlit plotly` |
-| To run the tests | add `pytest` |
 | The BERT lesson | add `transformers` |
 
-On Linux, `pip install torch` pulls a large CUDA build by default. For the CPU-only build use `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+On Linux, a bare `pip install torch` pulls a large CUDA build. For the CPU-only build use `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
 
 ## Usage
 
@@ -95,10 +100,29 @@ The first time you select a model in the BERT lesson, the app shows its size and
 
 | Model | Size | Layers × heads |
 |---|---|---|
-| `bert-base-uncased` | about 440 MB | 12 × 12 |
 | `google/bert_uncased_L-2_H-128_A-2` (BERT tiny) | about 18 MB | 2 × 2 |
+| `bert-base-uncased` | about 440 MB | 12 × 12 |
+
+The lesson opens on a model that is already on disk if there is one, and on BERT tiny otherwise.
 
 To use a model you already have on disk, set `ATTENTIONLAB_LOCAL_MODEL` to its directory before starting the app.
+
+## Deploying online
+
+AttentionLab is a Streamlit app, so it needs a host that keeps a Python process running. [Streamlit Community Cloud](https://share.streamlit.io) is free and deploys straight from GitHub:
+
+1. Sign in at `share.streamlit.io` with your GitHub account.
+2. Choose **Create app** and select this repository and the `main` branch.
+3. Set **Main file path** to `app/streamlit_app.py`.
+4. Under **Advanced settings**, choose Python 3.12.
+5. Press **Deploy**. The first build takes a few minutes while PyTorch installs.
+
+Notes:
+
+- The host installs `requirements.txt`, which already selects the CPU-only PyTorch build.
+- Free instances have about 1 GB of memory. The first three lessons and BERT tiny fit; BERT base may not, so prefer BERT tiny on a hosted copy.
+- Serverless platforms such as Vercel and Netlify cannot run it. They have no long-running process for Streamlit's WebSocket connection, and PyTorch exceeds their function size limits.
+- [Hugging Face Spaces](https://huggingface.co/spaces) is an alternative with more memory.
 
 ### Using the library directly
 
@@ -196,7 +220,7 @@ Dependencies point one way: `app` uses `viz`, `explain`, `inputs` and `core`; `c
 pytest
 ```
 
-The suite has 286 tests and runs in under a minute on a CPU, with no network access.
+The suite has 287 tests and runs in under a minute on a CPU, with no network access.
 
 | Area | What is checked |
 |---|---|

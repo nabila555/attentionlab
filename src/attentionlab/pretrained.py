@@ -20,10 +20,11 @@ from torch import Tensor
 
 from attentionlab.core import AttentionInputError, scaled_dot_product_attention, split_heads
 
-# name -> (label, approximate download size)
+# name -> (label, approximate download size). The smallest model comes first:
+# it is the fallback default, and the only one that fits small free hosts.
 MODELS: dict[str, tuple[str, str]] = {
-    "bert-base-uncased": ("BERT base (12 layers, 12 heads)", "about 440 MB"),
     "google/bert_uncased_L-2_H-128_A-2": ("BERT tiny (2 layers, 2 heads)", "about 18 MB"),
+    "bert-base-uncased": ("BERT base (12 layers, 12 heads)", "about 440 MB"),
 }
 MAX_TOKENS = 40  # including [CLS] and [SEP]; keeps the heatmaps readable
 

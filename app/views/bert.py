@@ -60,8 +60,18 @@ def render() -> None:
 
     # ---- Model choice and download consent -----------------------------
     choices = _model_choices()
-    name = st.sidebar.selectbox("Model", list(choices), format_func=choices.get, key="bert_model")
-    cached = pretrained.is_model_cached(name)
+    names = list(choices)
+    # Start on a model that is already on disk, so the lesson opens without a
+    # prompt: a local directory if one was given, otherwise the largest cached
+    # model. If nothing is on disk, start on the first (smallest) one.
+    on_disk = [n for n in names if pretrained.is_model_cached(n)]
+    builtin_on_disk = [n for n in on_disk if n in pretrained.MODELS]
+    if on_disk and on_disk[0] not in pretrained.MODELS:
+        default = 0  # the local model is listed first
+    else:
+        default = names.index(builtin_on_disk[-1]) if builtin_on_disk else 0
+    name = st.sidebar.selectbox("Model", names, index=default, format_func=choices.get, key="bert_model")
+    cached = name in on_disk
     consent_key = f"download_ok_{name}"
 
     if not cached and not st.session_state.get(consent_key):
