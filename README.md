@@ -2,6 +2,8 @@
 
 An interactive web app that teaches Transformer self-attention from the maths up. Every operation is implemented by hand in PyTorch, shown step by step with its formula, tensor shapes and a heatmap, and tested against PyTorch's reference implementations.
 
+**[Try the live demo](https://attentionlab-af6wgaax4vt6mqvcjt6e3g.streamlit.app/)** (hosted on Streamlit Community Cloud; if it has been idle, press the wake-up button and allow about a minute)
+
 ![The scaled dot-product attention lesson](docs/screenshots/01-overview.jpg)
 
 ## What it does
@@ -246,7 +248,8 @@ The suite has 287 tests and runs in under a minute on a CPU, with no network acc
 - [ ] A training demo: watch attention patterns form while a small model learns a toy task
 - [ ] Attention rollout across layers for the pretrained mode
 - [ ] Decoder-only models (GPT-2) in the pretrained mode
-- [ ] Hosted demo and continuous integration
+- [x] Hosted demo
+- [ ] Continuous integration
 
 ## Limitations
 
