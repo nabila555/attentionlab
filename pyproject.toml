@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attentionlab"
+version = "0.1.0"
+description = "An interactive platform for learning Transformer self-attention, from the math up."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# The math core only needs PyTorch. Everything else is opt-in.
+dependencies = ["torch>=2.1"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30", "plotly>=5.18"]
+bert = ["transformers>=4.38"]   # optional: only for the pretrained BERT mode
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets `pytest` find the package without an editable install.
+pythonpath = ["src"]

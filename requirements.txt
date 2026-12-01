@@ -1,0 +1,12 @@
+# Core (math implementation)
+torch>=2.1
+
+# Web app (added in a later module)
+streamlit>=1.30
+plotly>=5.18
+
+# Optional: pretrained BERT mode
+transformers>=4.38
+
+# Development
+pytest>=7.4
